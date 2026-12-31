@@ -1,0 +1,5 @@
+/* Only blocks this package coloured, at zero specificity: a theme's hl-* rules always win. */
+:where(pre code[data-satz-highlighted="prism"] .hl-keyword, pre code[data-satz-highlighted="prism"] .hl-type, pre code[data-satz-highlighted="prism"] .hl-tag) { color: var(--satz-code-keyword, var(--satz-fg, currentColor)); }
+:where(pre code[data-satz-highlighted="prism"] .hl-string, pre code[data-satz-highlighted="prism"] .hl-number, pre code[data-satz-highlighted="prism"] .hl-constant) { color: var(--satz-code-string, var(--satz-fg, currentColor)); }
+:where(pre code[data-satz-highlighted="prism"] .hl-comment) { color: var(--satz-code-comment, var(--satz-fg, currentColor)); font-style: italic; }
+:where(pre code[data-satz-highlighted="prism"] .hl-keyword, pre code[data-satz-highlighted="prism"] .hl-function, pre code[data-satz-highlighted="prism"] .hl-type, pre code[data-satz-highlighted="prism"] .hl-tag) { font-weight: bold; }

@@ -1,0 +1,8 @@
+{% set style_url = satz_asset(id='theme:components/prism.css', once=true) %}
+{% if style_url %}
+<link rel="stylesheet" href="{{ style_url }}">
+{% endif %}
+{% set script_url = satz_asset(id='theme:components/prism.js', once=true) %}
+{% if script_url %}
+<script defer src="{{ script_url }}"></script>
+{% endif %}

@@ -1,0 +1,28 @@
+[package]
+name = "satz-plugin-prism"
+version = "0.1.0"
+edition = "2024"
+description = "Prism.js browser highlighting for Satz."
+repository = "https://github.com/satz-rs/satz-plugin-prism"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+sha2 = "0.10.9"
+satz-wit = "0.2"
+
+[build-dependencies]
+satz-wit = { version = "0.2", default-features = false, features = ["build"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+
+[lints.clippy]
+unwrap_used = "deny"
