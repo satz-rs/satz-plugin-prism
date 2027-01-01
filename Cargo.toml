@@ -17,6 +17,7 @@ sha2 = "0.10.9"
 satz-wit = "0.2"
 
 [build-dependencies]
+serde_json = "1"
 satz-wit = { version = "0.2", default-features = false, features = ["build"] }
 
 [profile.release]

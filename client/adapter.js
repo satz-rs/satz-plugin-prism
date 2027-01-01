@@ -56,11 +56,12 @@
     const name = [...code.classList].find((c) => c.startsWith('language-'))
     if (!name) return
     const text = code.textContent
+    if (!text.trim()) return
     const html = highlight(text, name.slice('language-'.length).toLowerCase())
     if (html === undefined) return
     const { content } = Object.assign(document.createElement('template'), { innerHTML: html })
     // Only accept spans around exactly the text the author wrote.
-    if (content.textContent !== text || content.querySelector(':not(span)')) return
+    if (!content.childElementCount || content.textContent !== text || content.querySelector(':not(span)')) return
     for (const span of content.querySelectorAll('span')) {
       // Keep classes only: Prism, for one, also writes title attributes.
       for (const { name } of [...span.attributes]) if (name !== 'class') span.removeAttribute(name)

@@ -5,6 +5,7 @@
   ],
   "enabledManagers": [
     "github-actions",
+    "npm",
     "cargo",
     "rust-toolchain"
   ],

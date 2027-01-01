@@ -61,9 +61,11 @@ for use with an upstream stylesheet.
 
 ## Local module
 
+Building the plugin from source requires [Bun](https://bun.sh/) and Rust.
 From this checkout, run
 
 ```sh
+bun install --frozen-lockfile --production --ignore-scripts
 rustup target add wasm32-unknown-unknown
 cargo build --locked --release --target wasm32-unknown-unknown
 dir="${CARGO_TARGET_DIR:-$PWD/target}/wasm32-unknown-unknown/release"

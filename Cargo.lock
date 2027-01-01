@@ -97,6 +97,7 @@ name = "satz-plugin-prism"
 version = "0.1.0"
 dependencies = [
  "satz-wit",
+ "serde_json",
  "sha2",
 ]
 
