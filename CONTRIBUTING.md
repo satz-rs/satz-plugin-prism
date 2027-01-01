@@ -1,11 +1,13 @@
 # Contributing
 
-Run these commands from the repository root with Rustup, cargo-nextest and Node.js 22 or later.
+Run these commands from the repository root with Rustup, cargo-nextest, Bun and Node.js 22 or later.
 
 ```sh
+bun install --frozen-lockfile --ignore-scripts
 rustup target add wasm32-unknown-unknown
 cargo fmt --all --check
-node --test tests/vendor.test.mjs
+bun run playwright install chromium firefox webkit
+bun run test
 cargo clippy --locked --all-targets -- -D warnings
 cargo clippy --locked --target wasm32-unknown-unknown --lib -- -D warnings
 cargo nextest run --locked --lib
