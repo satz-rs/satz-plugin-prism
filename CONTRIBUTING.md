@@ -41,10 +41,11 @@ repository. Set `APP_ID` to its client ID and `APP_PRIVATE_KEY` to its private k
 Review the version, changelog, dependency changes and test results before
 merging the release pull request. Merging it starts [Release](.github/workflows/release.yml),
 which creates a tag and a draft GitHub release. The tag starts
-[Release artifacts](.github/workflows/artifacts.yml). It compresses the Wasm
-module with gzip, attests the compressed file and signs it with Cosign.
-The workflow verifies both uploads before publishing the release with
-`satz-plugin-prism.wasm.gz` and its `.sigstore.json` signature bundle.
+[Release artifacts](.github/workflows/artifacts.yml). It signs the raw Wasm
+module with Cosign and records GitHub build provenance for that module.
+The release contains `satz-plugin-prism.wasm.gz` and
+`satz-plugin-prism.wasm.sigstore.json`. Before publishing, the workflow
+unpacks the uploaded file and checks it against the signed module.
 The workflow uses the package name for the public filename and converts
 hyphens to underscores to locate Cargo’s build output.
 
